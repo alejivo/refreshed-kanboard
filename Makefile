@@ -1,7 +1,7 @@
 COMPOSE := docker compose
 
 VERSION := $(shell sed -n "/function getPluginVersion/,/^    }/s/.*return '\([^']*\)'.*/\1/p" Plugin.php)
-DIST := ModernKanboard-$(VERSION).zip
+DIST := RefreshedKanboard-$(VERSION).zip
 
 .PHONY: run down logs ps package
 
@@ -18,5 +18,5 @@ ps:
 	@ $(COMPOSE) ps
 
 package:
-	git archive --format=zip --prefix=ModernKanboard/ -o $(DIST) HEAD \
+	git archive --format=zip --prefix=RefreshedKanboard/ -o $(DIST) HEAD \
 		Plugin.php Template Assets LICENSE README.md

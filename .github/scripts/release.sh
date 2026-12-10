@@ -86,7 +86,7 @@ print("\n".join(f"* {item}" for item in items))
     compare_url="https://github.com/${GITHUB_REPOSITORY}/compare/${previous}...v${version}"
   fi
   cat <<EOF
-Install by extracting \`ModernKanboard/\` from \`ModernKanboard-${version}.zip\` into the Kanboard \`plugins/\` directory, then install it from Settings → Plugins.
+Install by extracting \`RefreshedKanboard/\` from \`RefreshedKanboard-${version}.zip\` into the Kanboard \`plugins/\` directory, then install it from Settings → Plugins.
 
 ${notes}
 
@@ -103,7 +103,7 @@ plugin_archive_changed() {
 
 build_zip() {
   local zip="$1"
-  git archive --format=zip --prefix=ModernKanboard/ -o "$zip" HEAD \
+  git archive --format=zip --prefix=RefreshedKanboard/ -o "$zip" HEAD \
     Plugin.php Template Assets LICENSE README.md
 }
 
@@ -113,14 +113,14 @@ publish_release() {
   local previous zip notes_file
 
   previous="$(previous_for "$version")"
-  zip="ModernKanboard-${version}.zip"
+  zip="RefreshedKanboard-${version}.zip"
   build_zip "$zip"
 
-  if ! unzip -l "$zip" | grep -q "ModernKanboard/Plugin.php"; then
+  if ! unzip -l "$zip" | grep -q "RefreshedKanboard/Plugin.php"; then
     echo "Zip ${zip} does not contain Plugin.php" >&2
     exit 1
   fi
-  if ! unzip -l "$zip" | grep -q "ModernKanboard/LICENSE"; then
+  if ! unzip -l "$zip" | grep -q "RefreshedKanboard/LICENSE"; then
     echo "Zip ${zip} does not contain LICENSE" >&2
     exit 1
   fi

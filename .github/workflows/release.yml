@@ -1,6 +1,6 @@
 name: Release
 
-# A push to main publishes ModernKanboard-<version>.zip when the plugin
+# A push to main publishes RefreshedKanboard-<version>.zip when the plugin
 # archive changes and Plugin.php is already newer than the latest vX.Y.Z tag.
 # Documentation-only pushes do not start this workflow. The version is raised
 # in the pull request that lands the change. This job tags that version,

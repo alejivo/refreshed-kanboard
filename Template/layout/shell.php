@@ -19,7 +19,7 @@ if ($mkBrand === '') {
 $mkLogo = str_replace(array('..', '\\'), '', trim((string) $mkConfig['logo']));
 $mkLogoUrl = '';
 if ($mkLogo !== '' && preg_match('#\A[A-Za-z0-9_./-]+\z#', $mkLogo)) {
-    $mkLogoUrl = $this->url->dir() . 'plugins/ModernKanboard/' . ltrim($mkLogo, '/');
+    $mkLogoUrl = $this->url->dir() . 'plugins/RefreshedKanboard/' . ltrim($mkLogo, '/');
 }
 
 $mkInitial = function_exists('mb_substr')

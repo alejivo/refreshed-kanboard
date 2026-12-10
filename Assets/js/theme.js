@@ -13,6 +13,6 @@
     return current === 'collapsed' ? 'expanded' : 'collapsed';
   }
   var api = { resolveTheme: resolveTheme, nextTheme: nextTheme, resolveSidebarMode: resolveSidebarMode, toggleSidebarMode: toggleSidebarMode };
-  root.ModernKanboardTheme = api;
+  root.RefreshedKanboardTheme = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : global);

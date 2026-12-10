@@ -5,7 +5,7 @@
 # --rewrite <plugins.json> <version> <download-url> <YYYY-MM-DD> edits one file and exits.
 set -euo pipefail
 
-plugin_key="ModernKanboard"
+plugin_key="RefreshedKanboard"
 upstream_repo="kanboard/website"
 source_homepage="https://github.com/alejivo/refreshed-kanboard"
 
@@ -38,7 +38,7 @@ def entry_block(version, download, updated, trailing_comma):
         f'    "{key}": {{\n'
         f'        "author": "alejivo",\n'
         f'        "compatible_version": ">=1.2.20",\n'
-        f'        "description": "Modern Jira-style theme for Kanboard with a collapsible sidebar, left-edge card colors, and light/dark modes.",\n'
+        f'        "description": "Jira-style theme for Kanboard with a collapsible sidebar, left-edge card colors, and light/dark modes.",\n'
         f'        "download": {json.dumps(download)},\n'
         f'        "has_hooks": true,\n'
         f'        "has_overrides": false,\n'
@@ -49,7 +49,7 @@ def entry_block(version, download, updated, trailing_comma):
         f'        "license": "MIT",\n'
         f'        "readme": {json.dumps(readme)},\n'
         f'        "remote_install": true,\n'
-        f'        "title": "Modern Kanboard",\n'
+        f'        "title": "RefreshedKanboard",\n'
         f'        "version": {json.dumps(version)}\n'
         f"    }}{comma}\n"
     )

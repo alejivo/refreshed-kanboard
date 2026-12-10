@@ -3,9 +3,9 @@ title: Home
 nav_order: 1
 ---
 
-# Modern Kanboard
+# RefreshedKanboard
 
-Modern Kanboard is a **Kanboard theme plugin**. It restyles the board with a Jira-inspired layout: collapsible sidebar, left-edge card colors, and light/dark modes.
+RefreshedKanboard is a **Kanboard theme plugin**. It restyles the board with a Jira-inspired layout: collapsible sidebar, left-edge card colors, and light/dark modes.
 
 ## Requirements
 
@@ -14,14 +14,14 @@ Modern Kanboard is a **Kanboard theme plugin**. It restyles the board with a Jir
 
 ## Install
 
-1. Download the latest `ModernKanboard-x.y.z.zip` from [GitHub Releases](https://github.com/alejivo/refreshed-kanboard/releases), or clone this repository.
+1. Download the latest `RefreshedKanboard-x.y.z.zip` from [GitHub Releases](https://github.com/alejivo/refreshed-kanboard/releases), or clone this repository.
 2. Extract or copy the plugin into Kanboard’s plugins directory so the path is:
 
-   `plugins/ModernKanboard/`
+   `plugins/RefreshedKanboard/`
 
    The folder must contain `Plugin.php` at its root.
 
-3. In Kanboard, go to **Settings → Plugins**, find **ModernKanboard**, and click **Install**.
+3. In Kanboard, go to **Settings → Plugins**, find **RefreshedKanboard**, and click **Install**.
 4. Disable or remove other theme plugins that override the same layout/CSS to avoid conflicts.
 
 ### Local development with Docker

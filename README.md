@@ -1,6 +1,6 @@
-# Modern Kanboard
+# RefreshedKanboard
 
-Modern Jira-style theme for [Kanboard](https://github.com/kanboard/kanboard): collapsible sidebar, colored task card edges, and light/dark appearance.
+Jira-style theme for [Kanboard](https://github.com/kanboard/kanboard): collapsible sidebar, colored task card edges, and light/dark appearance.
 
 ## Requirements
 
@@ -11,15 +11,15 @@ Modern Jira-style theme for [Kanboard](https://github.com/kanboard/kanboard): co
 
 ### Release zip
 
-1. Download `ModernKanboard-x.y.z.zip` from [Releases](https://github.com/alejivo/refreshed-kanboard/releases).
-2. Unzip into Kanboard’s `plugins/` directory so you have `plugins/ModernKanboard/Plugin.php`.
-3. In Kanboard: **Settings → Plugins → ModernKanboard → Install**.
+1. Download `RefreshedKanboard-x.y.z.zip` from [Releases](https://github.com/alejivo/refreshed-kanboard/releases).
+2. Unzip into Kanboard’s `plugins/` directory so you have `plugins/RefreshedKanboard/Plugin.php`.
+3. In Kanboard: **Settings → Plugins → RefreshedKanboard → Install**.
 
 ### Git clone
 
 ```bash
 cd /path/to/kanboard/plugins
-git clone https://github.com/alejivo/refreshed-kanboard.git ModernKanboard
+git clone https://github.com/alejivo/refreshed-kanboard.git RefreshedKanboard
 ```
 
 Then install the plugin from **Settings → Plugins**.
@@ -30,7 +30,7 @@ Then install the plugin from **Settings → Plugins**.
 make run    # http://127.0.0.1:8080
 make down
 make logs
-make package   # builds ModernKanboard-<version>.zip from git HEAD
+make package   # builds RefreshedKanboard-<version>.zip from git HEAD
 ```
 
 ## Theme and sidebar

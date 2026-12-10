@@ -1,4 +1,4 @@
-name: modern-kanboard
+name: refreshed-kanboard
 
 # Local Kanboard with this theme plugin bind-mounted (no database service).
 # Image pin: Kanboard 1.2.45.
@@ -7,7 +7,7 @@ services:
   kanboard:
     image: kanboard/kanboard:v1.2.45
     pull_policy: missing
-    container_name: modern-kanboard-app
+    container_name: refreshed-kanboard-app
     ports:
       - "127.0.0.1:8080:80"
     volumes:
@@ -16,7 +16,7 @@ services:
       - kanboard-ssl:/etc/nginx/ssl
       - type: bind
         source: .
-        target: /var/www/app/plugins/ModernKanboard
+        target: /var/www/app/plugins/RefreshedKanboard
         read_only: true
         bind:
           create_host_path: false
