@@ -18,6 +18,23 @@ Jira-style theme for [Kanboard](https://github.com/kanboard/kanboard): collapsib
 
 ## Installation
 
+### Plugin directory
+
+Install RefreshedKanboard from the Kanboard plugin directory. Kanboard refuses that install until the installer is enabled. In `config.php`:
+
+```php
+define('PLUGIN_INSTALLER', true);
+```
+
+The same switch is the environment variable `PLUGIN_INSTALLER=true`. The `plugins/` directory must be writable by the web server, and PHP needs the `zip` extension.
+
+Then, in Kanboard:
+
+1. Open **Settings → Plugins → Plugin Directory**.
+2. Find **RefreshedKanboard** and click **Install**.
+
+Kanboard downloads `RefreshedKanboard-<version>.zip` from this repository and extracts it to `plugins/RefreshedKanboard/`.
+
 ### Release zip
 
 1. Download `RefreshedKanboard-x.y.z.zip` from [Releases](https://github.com/alejivo/refreshed-kanboard/releases).
