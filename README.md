@@ -57,6 +57,10 @@ Remove or disable other Kanboard theme plugins that replace the main layout or g
 
 Documentation site: [alejivo.github.io/refreshed-kanboard](https://alejivo.github.io/refreshed-kanboard/) (from `docs/` on `main`).
 
+## Security
+
+Report vulnerabilities privately. See [SECURITY.md](SECURITY.md).
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
