@@ -2,6 +2,12 @@
 
 Modern Jira-style theme for [Kanboard](https://github.com/kanboard/kanboard): collapsible sidebar, colored task card edges, and light/dark appearance.
 
+## Screenshots
+<img width="1838" height="963" alt="Screenshot From 2026-12-10 03-02-59" src="https://github.com/user-attachments/assets/d159fc0f-5dfe-42f4-8602-387d9f08e0ad" />
+</br>
+<img width="1848" height="963" alt="Screenshot From 2026-12-10 03-03-56" src="https://github.com/user-attachments/assets/d988edbe-ed33-43af-85e1-d91f13092ea8" />
+
+
 ## Requirements
 
 - Kanboard **≥ 1.2.20** (see `getCompatibleVersion()` in `Plugin.php`)
