@@ -1,0 +1,33 @@
+name: modern-kanboard
+
+# Local Kanboard with this theme plugin bind-mounted (no database service).
+# Image pin: Kanboard 1.2.45.
+
+services:
+  kanboard:
+    image: kanboard/kanboard:v1.2.45
+    pull_policy: missing
+    container_name: modern-kanboard-app
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - kanboard-data:/var/www/app/data
+      - kanboard-plugins:/var/www/app/plugins
+      - kanboard-ssl:/etc/nginx/ssl
+      - type: bind
+        source: .
+        target: /var/www/app/plugins/ModernKanboard
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "--max-time", "4", "http://127.0.0.1/login"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 40s
+
+volumes:
+  kanboard-data:
+  kanboard-plugins:
+  kanboard-ssl:

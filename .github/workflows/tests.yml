@@ -1,0 +1,64 @@
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  php-lint:
+    name: php-lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
+
+      - name: Syntax check Plugin.php
+        run: php -l Plugin.php
+
+  node-tests:
+    name: node-tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
+
+      - name: Theme unit tests
+        run: node --test Test/*.test.js
+
+  smoke:
+    name: smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
+
+      - name: Start Kanboard
+        run: docker compose up -d --wait
+
+      - name: Smoke test login page assets
+        run: |
+          set -euo pipefail
+          html="$(curl -fsS --max-time 30 http://127.0.0.1:8080/login)"
+          echo "$html" | grep -E 'tokens\.css|shell\.css|surfaces\.css'
+          echo "$html" | grep -F 'theme.js'
+          echo "$html" | grep -F 'shell.js'
+          echo "$html" | grep -F 'alpine-csp'
+          # Alpine CSP must load after shell.js so alpine:init registers first.
+          theme_pos="$(printf '%s' "$html" | tr '"' '\n' | grep -n 'Assets/js/shell.js' | head -1 | cut -d: -f1)"
+          alpine_pos="$(printf '%s' "$html" | tr '"' '\n' | grep -n 'alpine-csp' | head -1 | cut -d: -f1)"
+          test -n "$theme_pos" && test -n "$alpine_pos" && test "$alpine_pos" -gt "$theme_pos"
+
+      - name: Stop Kanboard
+        if: always()
+        run: docker compose down -v

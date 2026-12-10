@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+/vendor/
+
+# Local packaging
+ModernKanboard-*.zip
+*.zip
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# Jekyll
+docs/_site/
+docs/.jekyll-cache/
+docs/.sass-cache/
+docs/.bundle/
+docs/vendor/
+
+# Env / secrets
+.env
+.env.*

@@ -1,0 +1,1195 @@
+/**
+ * Modern Kanboard — surface styles (boards, cards, forms, chrome).
+ * Scoped to body.mk-app; tokens live in tokens.css.
+ */
+
+/* -------------------------------------------------------------------------- */
+/* Page layout (works with shell.css)                                        */
+/* -------------------------------------------------------------------------- */
+
+body.mk-app .page {
+  margin: 0 !important;
+  padding: 1.25rem 1.5rem 2rem !important;
+  max-width: 100%;
+}
+
+body.mk-app #main {
+  padding: 0;
+  max-width: 100%;
+}
+
+body.mk-app .sidebar-content {
+  padding: 0 !important;
+  max-width: none !important;
+}
+
+body.mk-app .page-header {
+  margin-bottom: 1.25rem;
+}
+
+body.mk-app .page-header h2,
+body.mk-app .page-header h3 {
+  font-family: var(--mk-font);
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--mk-text);
+  margin: 0 0 0.35rem;
+}
+
+body.mk-app .page-header p {
+  color: var(--mk-text-subtle);
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+body.mk-app .breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+  font-size: 0.8125rem;
+  color: var(--mk-text-subtle);
+}
+
+body.mk-app .breadcrumb a {
+  color: var(--mk-text-subtle);
+  text-decoration: none;
+}
+
+body.mk-app .breadcrumb a:hover {
+  color: var(--mk-accent);
+}
+
+body.mk-app .pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.mk-app .pagination li a,
+body.mk-app .pagination li span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.5rem;
+  border-radius: var(--mk-radius);
+  border: 1px solid var(--mk-border);
+  background: var(--mk-surface);
+  color: var(--mk-text);
+  font-size: 0.8125rem;
+  text-decoration: none;
+}
+
+body.mk-app .pagination li a:hover {
+  border-color: var(--mk-accent);
+  color: var(--mk-accent);
+}
+
+body.mk-app .pagination .active a,
+body.mk-app .pagination .active span {
+  background: var(--mk-accent);
+  border-color: var(--mk-accent);
+  color: #fff;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Board                                                                       */
+/* -------------------------------------------------------------------------- */
+
+body.mk-app #board-container,
+body.mk-app .board-container {
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0 0 1rem;
+}
+
+body.mk-app #board {
+  table-layout: fixed;
+  width: 100%;
+  border-collapse: separate !important;
+  border-spacing: 0.65rem 0.35rem;
+  margin: 0;
+  margin-bottom: 0;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-family: var(--mk-font);
+}
+
+body.mk-app #board td,
+body.mk-app #board th {
+  vertical-align: top;
+  padding: 0.35rem;
+  border: 1px solid var(--mk-border) !important;
+  border-radius: 12px;
+  background: var(--mk-surface) !important;
+}
+
+body.mk-app .board-column-header .dropdown-menu,
+body.mk-app .board-column-header a,
+body.mk-app .board-column-title,
+body.mk-app .board-column-header {
+  color: var(--mk-text);
+}
+
+body.mk-app .board-column-header a.dropdown-menu {
+  display: inline;
+  min-width: 0;
+  width: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--mk-text);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+body.mk-app .board-column-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+body.mk-app a {
+  color: var(--mk-accent);
+}
+
+body.mk-app .mk-sidebar a,
+body.mk-app .mk-topbar a,
+body.mk-app .task-board a,
+body.mk-app .board-column-header a {
+  color: var(--mk-text);
+}
+
+body.mk-app th.board-column-header {
+  width: 17.5rem;
+  min-width: 17.5rem;
+  padding: 0.65rem 0.75rem;
+  background: color-mix(in srgb, var(--mk-surface) 88%, var(--mk-border));
+  border: 1px solid var(--mk-border);
+  border-radius: var(--mk-radius) var(--mk-radius) 0 0;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.01em;
+  color: var(--mk-text);
+  vertical-align: middle;
+}
+
+body.mk-app .board-column-header .board-column-title,
+body.mk-app .board-column-expanded-header .board-column-title {
+  color: inherit;
+}
+
+body.mk-app .board-column-header-task-count {
+  font-weight: 500;
+  font-size: 0.75rem;
+  color: var(--mk-text-subtle);
+  margin-left: 0.35rem;
+}
+
+body.mk-app .board-column-expanded-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+
+body.mk-app th.board-column-header {
+  overflow: hidden;
+}
+
+body.mk-app .board-column-expanded-header {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+body.mk-app .ui-helper-hidden-accessible {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+body.mk-app .board-column-header .pull-right,
+body.mk-app .board-column-header-task-count {
+  float: none;
+  flex: 0 0 auto;
+  margin-left: auto;
+  position: static;
+}
+
+body.mk-app .mk-sidebar .fa {
+  color: var(--mk-text-subtle);
+  width: 1.25rem;
+  text-align: center;
+}
+
+body.mk-app .mk-sidebar li.active .fa,
+body.mk-app .mk-sidebar a.is-active .fa {
+  color: #fff;
+}
+
+body.mk-app .board-column-collapsed {
+  display: none !important;
+}
+
+body.mk-app .board-task-list.board-column-expanded {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 12rem;
+  padding: 0.35rem;
+  margin: 0;
+  list-style: none;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+body.mk-app .board-swimlane-header {
+  padding: 0.65rem 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--mk-text-subtle);
+  background: color-mix(in srgb, var(--mk-surface) 70%, var(--mk-bg));
+  border: 1px solid var(--mk-border);
+  border-radius: var(--mk-radius);
+  margin-top: 0;
+}
+
+body.mk-app tr.board-swimlane-columns-first th.board-column-header-first {
+  visibility: hidden;
+  border: none;
+  padding: 0;
+  height: 0;
+}
+
+body.mk-app .board-add-icon a {
+  color: var(--mk-text-subtle);
+  opacity: 0.85;
+}
+
+body.mk-app .board-add-icon a:hover {
+  color: var(--mk-accent);
+  opacity: 1;
+}
+
+body.mk-app td.board-column-task-collapsed {
+  font-weight: 600;
+  font-size: 0.8125rem;
+  background: var(--mk-surface);
+  border-radius: var(--mk-radius);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Task cards — left accent line only (Kanboard color-* classes)               */
+/* -------------------------------------------------------------------------- */
+
+body.mk-app .task-board.color-yellow,
+body.mk-app .task-board.color-blue,
+body.mk-app .task-board.color-green,
+body.mk-app .task-board.color-purple,
+body.mk-app .task-board.color-red,
+body.mk-app .task-board.color-orange,
+body.mk-app .task-board.color-grey,
+body.mk-app .task-board.color-brown,
+body.mk-app .task-board.color-deep_orange,
+body.mk-app .task-board.color-dark_grey,
+body.mk-app .task-board.color-pink,
+body.mk-app .task-board.color-teal,
+body.mk-app .task-board.color-cyan,
+body.mk-app .task-board.color-lime,
+body.mk-app .task-board.color-light_green,
+body.mk-app .task-board.color-amber,
+body.mk-app .task-board[class*="color-"],
+body.mk-app .task-summary-container[class*="color-"] {
+  background-color: var(--mk-surface) !important;
+  border-top-color: var(--mk-border) !important;
+  border-right-color: var(--mk-border) !important;
+  border-bottom-color: var(--mk-border) !important;
+  border-left-width: 4px !important;
+  border-left-style: solid !important;
+}
+
+body.mk-app .task-board > .mk-card {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+
+body.mk-app .task-board .dropdown-menu,
+body.mk-app .task-board .dropdown-menu-link-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--mk-text-subtle) !important;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+body.mk-app .task-board-recent {
+  box-shadow: var(--mk-shadow) !important;
+}
+
+body.mk-app .task-board,
+body.mk-app .mk-card {
+  font-family: var(--mk-font);
+  background: var(--mk-surface);
+  border-top: 1px solid var(--mk-border);
+  border-right: 1px solid var(--mk-border);
+  border-bottom: 1px solid var(--mk-border);
+  /* border-left-color comes from Kanboard color-* / colorCss() */
+  border-left-width: 4px;
+  border-left-style: solid;
+  border-radius: var(--mk-radius);
+  box-shadow: var(--mk-shadow);
+  padding: 0.625rem 0.75rem;
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--mk-text);
+  transition:
+    box-shadow 0.15s ease,
+    border-color 0.15s ease;
+}
+
+body.mk-app .task-board:hover,
+body.mk-app .mk-card:hover {
+  border-top-color: color-mix(in srgb, var(--mk-accent) 35%, var(--mk-border));
+  border-right-color: color-mix(in srgb, var(--mk-accent) 35%, var(--mk-border));
+  border-bottom-color: color-mix(in srgb, var(--mk-accent) 35%, var(--mk-border));
+  box-shadow:
+    var(--mk-shadow),
+    0 0 0 1px color-mix(in srgb, var(--mk-accent) 12%, transparent);
+}
+
+body.mk-app .task-board-recent {
+  box-shadow:
+    var(--mk-shadow),
+    0 0 0 2px color-mix(in srgb, var(--mk-accent) 28%, transparent);
+}
+
+body.mk-app .task-board-title,
+body.mk-app .task-board-title a,
+body.mk-app .mk-card .task-board-title a {
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--mk-text);
+  text-decoration: none;
+}
+
+body.mk-app .task-board-title a:hover {
+  color: var(--mk-accent);
+}
+
+body.mk-app .task-board-header,
+body.mk-app .task-board-icons,
+body.mk-app .task-board-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+body.mk-app .task-board-icons {
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  color: var(--mk-text-subtle);
+}
+
+body.mk-app .task-board-icons a {
+  color: var(--mk-text-subtle);
+}
+
+body.mk-app .task-board-icons a:hover {
+  color: var(--mk-accent);
+}
+
+body.mk-app .task-board-age,
+body.mk-app .task-board-category-container,
+body.mk-app .task-board-assignee,
+body.mk-app .task-board-due-date {
+  font-size: 0.75rem;
+  color: var(--mk-text-subtle);
+}
+
+body.mk-app .task-board-avatars .avatar,
+body.mk-app .task-board-avatars .avatar-letter {
+  border-radius: 999px;
+  box-shadow: 0 0 0 1px var(--mk-border);
+}
+
+body.mk-app .task-board span.assignee-username {
+  color: var(--mk-text-subtle);
+  font-size: 0.75rem;
+}
+
+body.mk-app .task-board-category {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border-radius: calc(var(--mk-radius) - 2px);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  background: color-mix(in srgb, var(--mk-accent) 12%, var(--mk-surface));
+  color: var(--mk-accent);
+}
+
+body.mk-app .draggable-item-selected .task-board,
+body.mk-app .draggable-item-selected .mk-card {
+  opacity: 0.92;
+  box-shadow:
+    var(--mk-shadow),
+    0 0 0 2px var(--mk-accent);
+}
+
+body.mk-app .draggable-placeholder {
+  border: 1px dashed var(--mk-accent);
+  border-radius: var(--mk-radius);
+  background: color-mix(in srgb, var(--mk-accent) 6%, transparent);
+  min-height: 3rem;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Forms & inputs                                                              */
+/* -------------------------------------------------------------------------- */
+
+body.mk-app input,
+body.mk-app select,
+body.mk-app textarea,
+body.mk-app .input-addon,
+body.mk-app .input-addon-field,
+body.mk-app .filter-box input,
+body.mk-app .select-dropdown-input-container input {
+  font-family: var(--mk-font);
+  color: var(--mk-text);
+  background-color: var(--mk-bg);
+  border-color: var(--mk-border);
+}
+
+body.mk-app .input-addon {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--mk-border);
+  border-radius: var(--mk-radius);
+  background: var(--mk-bg);
+  overflow: hidden;
+}
+
+body.mk-app .input-addon input,
+body.mk-app .filter-box input {
+  border: 0;
+  background: var(--mk-surface);
+  color: var(--mk-text);
+  box-shadow: none;
+  min-height: 2rem;
+}
+
+body.mk-app .select-dropdown-input-container {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: var(--mk-bg);
+  border: 1px solid var(--mk-border);
+  border-radius: var(--mk-radius);
+  min-height: 2rem;
+  padding: 0 0.55rem;
+}
+
+body.mk-app .select-dropdown-input-container input,
+body.mk-app .select-dropdown-input {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: var(--mk-text);
+  min-height: 1.75rem;
+  width: 100%;
+  padding: 0;
+}
+
+body.mk-app input[type="text"],
+body.mk-app input[type="password"],
+body.mk-app input[type="email"],
+body.mk-app input[type="number"],
+body.mk-app input[type="search"],
+body.mk-app input[type="url"],
+body.mk-app input[type="date"],
+body.mk-app input[type="datetime-local"],
+body.mk-app input[type="time"],
+body.mk-app select,
+body.mk-app textarea {
+  font-family: var(--mk-font);
+  font-size: 0.875rem;
+  color: var(--mk-text);
+  background: var(--mk-surface);
+  border: 1px solid var(--mk-border);
+  border-radius: var(--mk-radius);
+  padding: 0.45rem 0.65rem;
+  max-width: 100%;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+body.mk-app input:focus,
+body.mk-app select:focus,
+body.mk-app textarea:focus {
+  outline: none;
+  border-color: var(--mk-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mk-accent) 22%, transparent);
+}
+
+body.mk-app .input-addon {
+  gap: 0;
+}
+
+body.mk-app .input-addon > input,
+body.mk-app .input-addon > .input-addon-field,
+body.mk-app .filter-box .input-addon input,
+body.mk-app .search .input-addon input {
+  flex: 1 1 auto;
+  width: auto !important;
+  max-width: none;
+  min-width: 0;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: var(--mk-surface) !important;
+  color: var(--mk-text);
+}
+
+body.mk-app .input-addon > .input-addon-item {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  border: 0;
+  border-left: 1px solid var(--mk-border);
+  border-radius: 0;
+  background: transparent;
+}
+
+body.mk-app textarea {
+  resize: vertical;
+  min-height: 5rem;
+}
+
+body.mk-app label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--mk-text);
+}
+
+body.mk-app .form-help {
+  font-size: 0.75rem;
+  color: var(--mk-text-subtle);
+}
+
+body.mk-app .form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--mk-border);
+}
+
+body.mk-app fieldset {
+  border: 1px solid var(--mk-border);
+  border-radius: var(--mk-radius);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+body.mk-app legend {
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0 0.35rem;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Buttons                                                                     */
+/* -------------------------------------------------------------------------- */
+
+body.mk-app .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  font-family: var(--mk-font);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.25;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--mk-radius);
+  border: 1px solid var(--mk-border);
+  background: var(--mk-surface);
+  color: var(--mk-text);
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+body.mk-app .btn:hover {
+  border-color: color-mix(in srgb, var(--mk-text) 25%, var(--mk-border));
+  background: color-mix(in srgb, var(--mk-bg) 40%, var(--mk-surface));
+}
+
+body.mk-app .btn-blue,
+body.mk-app .btn-primary {
+  background: var(--mk-accent);
+  border-color: var(--mk-accent);
+  color: #fff;
+}
+
+body.mk-app .btn-blue:hover,
+body.mk-app .btn-primary:hover {
+  background: var(--mk-accent-hover);
+  border-color: var(--mk-accent-hover);
+  color: #fff;
+}
+
+body.mk-app .btn-red,
+body.mk-app .btn-danger {
+  background: var(--mk-danger);
+  border-color: var(--mk-danger);
+  color: #fff;
+}
+
+body.mk-app .btn-red:hover,
+body.mk-app .btn-danger:hover {
+  filter: brightness(1.06);
+  color: #fff;
+}
+
+body.mk-app .btn-grey,
+body.mk-app .btn-default {
+  background: color-mix(in srgb, var(--mk-bg) 50%, var(--mk-surface));
+}
+
+body.mk-app .btn-sm {
+  font-size: 0.75rem;
+  padding: 0.3rem 0.6rem;
+}
+
+body.mk-app a.btn {
+  text-decoration: none;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Tables & lists                                                              */
+/* -------------------------------------------------------------------------- */
+
+body.mk-app table:not(#board) {
+  font-family: var(--mk-font);
+  font-size: 0.875rem;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+body.mk-app .table-list {
+  background: var(--mk-surface);
+  border: 1px solid var(--mk-border);
+  border-radius: var(--mk-radius);
+  overflow: hidden;
+  box-shadow: var(--mk-shadow);
+}
+
+body.mk-app .table-list-header {
+  background: color-mix(in srgb, var(--mk-bg) 55%, var(--mk-surface));
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--mk-text-subtle);
+}
+
+body.mk-app .table-list-header th {
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--mk-border);
+  text-align: left;
+}
+
+body.mk-app .table-list-row td {
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--mk-border);
+  vertical-align: middle;
+}
+
+body.mk-app .table-list-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1rem;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--mk-border);
+  background: var(--mk-surface);
+  color: var(--mk-text);
+}
+
+body.mk-app .table-list-title,
+body.mk-app .table-list-title a,
+body.mk-app .table-list-header,
+body.mk-app .table-list-header a,
+body.mk-app .table-list-details,
+body.mk-app .table-list-details strong {
+  color: var(--mk-text) !important;
+}
+
+body.mk-app .table-list-title a {
+  font-weight: 650;
+  text-decoration: none;
+}
+
+body.mk-app .table-list-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.35rem;
+  width: 100%;
+}
+
+body.mk-app .table-list-details small,
+body.mk-app .table-list-details li {
+  color: var(--mk-text-subtle) !important;
+}
+
+body.mk-app .table-list-details ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.mk-app .table-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem 1rem;
+}
+
+body.mk-app .table-list-row:hover {
+  background: color-mix(in srgb, var(--mk-accent) 5%, var(--mk-surface));
+}
+
+body.mk-app .table-list-row:last-child td {
+  border-bottom: none;
+}
+
+body.mk-app .table-stripped .table-list-row:nth-child(even) {
+  background: color-mix(in srgb, var(--mk-bg) 35%, var(--mk-surface));
+}
+
+/* -------------------------------------------------------------------------- */
+/* Dropdowns                                                                   */
+/* -------------------------------------------------------------------------- */
+
+body.mk-app .dropdown > ul,
+body.mk-app ul.dropdown-menu {
+  font-family: var(--mk-font);
+  font-size: 0.8125rem;
+  background: var(--mk-surface);
+  border: 1px solid var(--mk-border);
+  border-radius: var(--mk-radius);
+  box-shadow: var(--mk-shadow);
+  padding: 0.35rem 0;
+  min-width: 10rem;
+  list-style: none;
+}
+
+body.mk-app .dropdown-menu li,
+body.mk-app .dropdown ul li {
+  margin: 0;
+}
+
+body.mk-app .dropdown-menu li a,
+body.mk-app .dropdown ul li a {
+  display: block;
+  padding: 0.45rem 0.85rem;
+  color: var(--mk-text);
+  text-decoration: none;
+}
+
+body.mk-app .dropdown-menu li a:hover,
+body.mk-app .dropdown ul li a:hover {
+  background: color-mix(in srgb, var(--mk-accent) 10%, var(--mk-surface));
+  color: var(--mk-accent);
+}
+
+body.mk-app .dropdown-submenu > .dropdown-menu {
+  margin-top: -0.35rem;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Alerts                                                                      */
+/* -------------------------------------------------------------------------- */
+
+body.mk-app .alert {
+  font-family: var(--mk-font);
+  font-size: 0.875rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--mk-radius);
+  border: 1px solid var(--mk-border);
+  background: var(--mk-surface);
+  color: var(--mk-text);
+  margin-bottom: 1rem;
+}
+
+body.mk-app .alert-success {
+  border-color: color-mix(in srgb, #22c55e 45%, var(--mk-border));
+  background: color-mix(in srgb, #22c55e 12%, var(--mk-surface));
+}
+
+body.mk-app .alert-error,
+body.mk-app .alert-danger {
+  border-color: color-mix(in srgb, var(--mk-danger) 50%, var(--mk-border));
+  background: color-mix(in srgb, var(--mk-danger) 12%, var(--mk-surface));
+}
+
+body.mk-app .alert-info {
+  border-color: color-mix(in srgb, var(--mk-accent) 45%, var(--mk-border));
+  background: color-mix(in srgb, var(--mk-accent) 10%, var(--mk-surface));
+}
+
+/* -------------------------------------------------------------------------- */
+/* Modals                                                                      */
+/* -------------------------------------------------------------------------- */
+
+body.mk-app #modal-overlay {
+  z-index: 400;
+  background: color-mix(in srgb, #000 45%, transparent);
+  backdrop-filter: blur(4px);
+}
+
+body.mk-app #modal-box,
+body.mk-app .modal-box,
+body.mk-app .mk-modal {
+  z-index: 410;
+  top: calc(var(--mk-topbar-height) + 1.25rem) !important;
+  max-height: calc(100% - var(--mk-topbar-height) - 2.5rem);
+  font-family: var(--mk-font);
+  background: var(--mk-surface);
+  border: 1px solid var(--mk-border);
+  border-radius: calc(var(--mk-radius) + 2px);
+  box-shadow:
+    var(--mk-shadow),
+    0 24px 48px color-mix(in srgb, #000 18%, transparent);
+  padding: 0;
+  overflow: auto;
+}
+
+body.mk-app #modal-header {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.55rem;
+  z-index: 2;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+body.mk-app #modal-close-button {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  margin: 0;
+  border-radius: 6px;
+  color: var(--mk-text-subtle);
+  text-decoration: none;
+  line-height: 1;
+}
+
+body.mk-app #modal-close-button:hover {
+  background: color-mix(in srgb, var(--mk-text) 8%, transparent);
+  color: var(--mk-text);
+}
+
+body.mk-app #modal-content h2,
+body.mk-app #modal-content h3,
+body.mk-app .modal-box h2,
+body.mk-app .mk-modal h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0;
+  padding: 1rem 3rem 1rem 1.25rem;
+  border-bottom: 1px solid var(--mk-border);
+  color: var(--mk-text);
+}
+
+body.mk-app #modal-content,
+body.mk-app .modal-box .markdown,
+body.mk-app .mk-modal .modal-body {
+  padding: 1.25rem;
+  color: var(--mk-text);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Task detail & misc surfaces                                                 */
+/* -------------------------------------------------------------------------- */
+
+body.mk-app .task-summary-container {
+  background: var(--mk-surface);
+  border: 1px solid var(--mk-border);
+  border-radius: var(--mk-radius);
+  padding: 1rem 1.25rem;
+  box-shadow: var(--mk-shadow);
+}
+
+body.mk-app .comments .comment {
+  border: 1px solid var(--mk-border);
+  border-radius: var(--mk-radius);
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.75rem;
+  background: var(--mk-surface);
+}
+
+body.mk-app .activity-task-title {
+  font-weight: 600;
+  color: var(--mk-text);
+}
+
+body.mk-app .panel {
+  border: 1px solid var(--mk-border);
+  border-radius: var(--mk-radius);
+  background: var(--mk-surface);
+  margin-bottom: 1rem;
+}
+
+body.mk-app .panel-title {
+  padding: 0.65rem 1rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  border-bottom: 1px solid var(--mk-border);
+  background: color-mix(in srgb, var(--mk-bg) 40%, var(--mk-surface));
+}
+
+body.mk-app .panel-content {
+  padding: 1rem;
+}
+
+/* Tags & color picker squares keep Kanboard filled colors — no overrides here */
+
+/* -------------------------------------------------------------------------- */
+/* Project overview                                                            */
+/* -------------------------------------------------------------------------- */
+
+body.mk-app .project-overview-columns {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0 0 1rem !important;
+  padding: 0;
+}
+
+body.mk-app .project-overview-column {
+  float: none !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 1rem 1.05rem 0.9rem !important;
+  text-align: left !important;
+  background: var(--mk-surface);
+  border: 1px solid var(--mk-border) !important;
+  border-radius: 12px;
+  box-shadow: var(--mk-shadow);
+}
+
+body.mk-app .project-overview-column strong {
+  display: block;
+  font-size: 1.7rem;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--mk-text);
+}
+
+body.mk-app .project-overview-column small {
+  display: block;
+  margin-top: 0.45rem;
+  color: var(--mk-text-subtle);
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+body.mk-app details.accordion-section {
+  margin: 0 0 0.75rem;
+  padding: 0;
+  background: var(--mk-surface);
+  border: 1px solid var(--mk-border);
+  border-radius: 12px;
+  box-shadow: var(--mk-shadow);
+  overflow: hidden;
+}
+
+body.mk-app details.accordion-section > summary,
+body.mk-app .accordion-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.85rem 1rem;
+  list-style: none;
+  cursor: pointer;
+  background: transparent;
+  color: var(--mk-text);
+  font-family: var(--mk-font);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+body.mk-app details.accordion-section > summary::-webkit-details-marker {
+  display: none;
+}
+
+body.mk-app details.accordion-section > summary::before {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  border-right: 1.5px solid var(--mk-text-subtle);
+  border-bottom: 1.5px solid var(--mk-text-subtle);
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease;
+}
+
+body.mk-app details.accordion-section[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+body.mk-app .accordion-content {
+  margin: 0;
+  padding: 0.15rem 1rem 1rem;
+  border-top: 1px solid var(--mk-border);
+  color: var(--mk-text);
+}
+
+body.mk-app .accordion-content .panel,
+body.mk-app .accordion-content .buttons-header {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+body.mk-app .accordion-content .panel ul {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.mk-app .accordion-content .panel li {
+  display: flex;
+  justify-content: flex-start;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--mk-border);
+  color: var(--mk-text-subtle);
+}
+
+body.mk-app .accordion-content .panel li:last-child {
+  border-bottom: 0;
+}
+
+body.mk-app .accordion-content .panel li strong {
+  color: var(--mk-text);
+  font-weight: 600;
+}
+
+body.mk-app .activity-event,
+body.mk-app .activity-event:nth-child(odd),
+body.mk-app .activity-event:nth-child(even) {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.85rem 0;
+  background: transparent !important;
+  border: 0;
+  border-bottom: 1px solid var(--mk-border);
+  box-shadow: none;
+}
+
+body.mk-app .activity-title {
+  margin: 0 0 0.2rem;
+  padding: 0;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--mk-text);
+}
+
+body.mk-app .activity-event:last-child {
+  border-bottom: 0;
+  padding-bottom: 0.15rem;
+}
+
+body.mk-app .activity-event .avatar,
+body.mk-app .activity-event .avatar-letter,
+body.mk-app .activity-event img.avatar {
+  float: none !important;
+  flex: 0 0 auto;
+  width: 2rem !important;
+  height: 2rem !important;
+  margin: 0 !important;
+  border-radius: 999px !important;
+  line-height: 2rem !important;
+  font-size: 0.75rem !important;
+}
+
+body.mk-app .activity-event .avatar-letter {
+  background: var(--mk-accent) !important;
+  color: #fff !important;
+}
+
+body.mk-app .activity-content {
+  min-width: 0;
+  color: var(--mk-text);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 800px) {
+  body.mk-app .project-overview-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

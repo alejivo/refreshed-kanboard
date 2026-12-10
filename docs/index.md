@@ -1,0 +1,46 @@
+---
+title: Home
+nav_order: 1
+---
+
+# Modern Kanboard
+
+Modern Kanboard is a **Kanboard theme plugin**. It restyles the board with a Jira-inspired layout: collapsible sidebar, left-edge card colors, and light/dark modes.
+
+## Requirements
+
+- Kanboard **1.2.20** or higher (tested with 1.2.45)
+- PHP version required by your Kanboard install
+
+## Install
+
+1. Download the latest `ModernKanboard-x.y.z.zip` from [GitHub Releases](https://github.com/alejivo/modern-kanboard/releases), or clone this repository.
+2. Extract or copy the plugin into Kanboard’s plugins directory so the path is:
+
+   `plugins/ModernKanboard/`
+
+   The folder must contain `Plugin.php` at its root.
+
+3. In Kanboard, go to **Settings → Plugins**, find **ModernKanboard**, and click **Install**.
+4. Disable or remove other theme plugins that override the same layout/CSS to avoid conflicts.
+
+### Local development with Docker
+
+From the repository root:
+
+```bash
+make run
+```
+
+Open [http://127.0.0.1:8080](http://127.0.0.1:8080), complete setup if needed, then install the plugin from **Settings → Plugins**.
+
+Stop the stack with `make down`.
+
+## Screenshots
+
+_Screenshots coming soon._
+
+## Links
+
+- [Source on GitHub](https://github.com/alejivo/modern-kanboard)
+- [MIT License](https://github.com/alejivo/modern-kanboard/blob/master/LICENSE)

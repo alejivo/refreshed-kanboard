@@ -1,0 +1,33 @@
+title: Modern Kanboard
+description: A modern Jira-style theme plugin for Kanboard.
+theme: just-the-docs
+
+url: https://alejivo.github.io
+baseurl: /modern-kanboard
+
+permalink: pretty
+
+aux_links:
+  Repository:
+    - https://github.com/alejivo/modern-kanboard
+aux_links_new_tab: true
+
+nav_enabled: true
+search_enabled: true
+
+plugins:
+  - jekyll-seo-tag
+
+exclude:
+  - .sass-cache/
+  - .jekyll-cache/
+  - .bundle/
+  - vendor/
+  - Gemfile
+  - Gemfile.lock
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
