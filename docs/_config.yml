@@ -3,13 +3,13 @@ description: A modern Jira-style theme plugin for Kanboard.
 theme: just-the-docs
 
 url: https://alejivo.github.io
-baseurl: /modern-kanboard
+baseurl: /refreshed-kanboard
 
 permalink: pretty
 
 aux_links:
   Repository:
-    - https://github.com/alejivo/modern-kanboard
+    - https://github.com/alejivo/refreshed-kanboard
 aux_links_new_tab: true
 
 nav_enabled: true

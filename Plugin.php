@@ -44,7 +44,7 @@ class Plugin extends Base
 
     public function getPluginHomepage()
     {
-        return 'https://github.com/alejivo/modern-kanboard';
+        return 'https://github.com/alejivo/refreshed-kanboard';
     }
 
     public function getCompatibleVersion()

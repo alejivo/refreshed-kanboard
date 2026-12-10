@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Publish a GitHub release from master when Plugin.php version is new.
+# Publish a GitHub release from main when Plugin.php version is new.
 # Set DRY_RUN=1 to print decisions without publishing.
 set -euo pipefail
 
@@ -81,7 +81,17 @@ print("\n".join(f"* {item}" for item in items))
   if [[ -z "$notes" ]]; then
     notes="* Release ${version}."
   fi
-  printf '%s\n' "$notes"
+  local compare_url="https://github.com/${GITHUB_REPOSITORY}/commits/v${version}"
+  if [[ -n "$previous" ]]; then
+    compare_url="https://github.com/${GITHUB_REPOSITORY}/compare/${previous}...v${version}"
+  fi
+  cat <<EOF
+Install by extracting \`ModernKanboard/\` from \`ModernKanboard-${version}.zip\` into the Kanboard \`plugins/\` directory, then install it from Settings → Plugins.
+
+${notes}
+
+**Full Changelog**: ${compare_url}
+EOF
 }
 
 plugin_archive_changed() {
@@ -146,9 +156,9 @@ main() {
     exit 1
   fi
 
-  git fetch origin master --tags --force
+  git fetch origin main --tags --force
   if [[ "${DRY_RUN:-}" != "1" ]]; then
-    git checkout -B master origin/master
+    git checkout -B main origin/main
   fi
 
   local before="${GITHUB_EVENT_BEFORE:-}"
@@ -198,7 +208,7 @@ main() {
   echo "Release: ${version}"
 
   if [[ "${DRY_RUN:-}" == "1" ]]; then
-    echo "DRY_RUN: would publish v${version} from master"
+    echo "DRY_RUN: would publish v${version} from main"
     write_outputs false "$version"
     exit 0
   fi

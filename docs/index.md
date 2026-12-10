@@ -14,7 +14,7 @@ Modern Kanboard is a **Kanboard theme plugin**. It restyles the board with a Jir
 
 ## Install
 
-1. Download the latest `ModernKanboard-x.y.z.zip` from [GitHub Releases](https://github.com/alejivo/modern-kanboard/releases), or clone this repository.
+1. Download the latest `ModernKanboard-x.y.z.zip` from [GitHub Releases](https://github.com/alejivo/refreshed-kanboard/releases), or clone this repository.
 2. Extract or copy the plugin into Kanboard’s plugins directory so the path is:
 
    `plugins/ModernKanboard/`
@@ -42,5 +42,5 @@ _Screenshots coming soon._
 
 ## Links
 
-- [Source on GitHub](https://github.com/alejivo/modern-kanboard)
-- [MIT License](https://github.com/alejivo/modern-kanboard/blob/master/LICENSE)
+- [Source on GitHub](https://github.com/alejivo/refreshed-kanboard)
+- [MIT License](https://github.com/alejivo/refreshed-kanboard/blob/main/LICENSE)

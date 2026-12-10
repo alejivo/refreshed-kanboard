@@ -11,7 +11,7 @@ Modern Jira-style theme for [Kanboard](https://github.com/kanboard/kanboard): co
 
 ### Release zip
 
-1. Download `ModernKanboard-x.y.z.zip` from [Releases](https://github.com/alejivo/modern-kanboard/releases).
+1. Download `ModernKanboard-x.y.z.zip` from [Releases](https://github.com/alejivo/refreshed-kanboard/releases).
 2. Unzip into Kanboard’s `plugins/` directory so you have `plugins/ModernKanboard/Plugin.php`.
 3. In Kanboard: **Settings → Plugins → ModernKanboard → Install**.
 
@@ -19,7 +19,7 @@ Modern Jira-style theme for [Kanboard](https://github.com/kanboard/kanboard): co
 
 ```bash
 cd /path/to/kanboard/plugins
-git clone https://github.com/alejivo/modern-kanboard.git ModernKanboard
+git clone https://github.com/alejivo/refreshed-kanboard.git ModernKanboard
 ```
 
 Then install the plugin from **Settings → Plugins**.
@@ -49,7 +49,7 @@ Remove or disable other Kanboard theme plugins that replace the main layout or g
 - `node --test Test/*.test.js` — theme helper unit tests
 - CI runs lint, Node tests, Semgrep, and a Docker smoke test on pull requests
 
-Documentation site: [alejivo.github.io/modern-kanboard](https://alejivo.github.io/modern-kanboard/) (from `docs/` on `master`).
+Documentation site: [alejivo.github.io/refreshed-kanboard](https://alejivo.github.io/refreshed-kanboard/) (from `docs/` on `main`).
 
 ## License
 
