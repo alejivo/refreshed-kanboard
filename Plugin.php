@@ -1,6 +1,6 @@
 <?php
 
-namespace Kanboard\Plugin\ModernKanboard;
+namespace Kanboard\Plugin\RefreshedKanboard;
 
 use Kanboard\Core\Plugin\Base;
 
@@ -8,28 +8,28 @@ class Plugin extends Base
 {
     public function initialize()
     {
-        $this->hook->on('template:layout:css', array('template' => 'plugins/ModernKanboard/Assets/css/tokens.css'));
-        $this->hook->on('template:layout:css', array('template' => 'plugins/ModernKanboard/Assets/css/shell.css'));
-        $this->hook->on('template:layout:css', array('template' => 'plugins/ModernKanboard/Assets/css/surfaces.css'));
+        $this->hook->on('template:layout:css', array('template' => 'plugins/RefreshedKanboard/Assets/css/tokens.css'));
+        $this->hook->on('template:layout:css', array('template' => 'plugins/RefreshedKanboard/Assets/css/shell.css'));
+        $this->hook->on('template:layout:css', array('template' => 'plugins/RefreshedKanboard/Assets/css/surfaces.css'));
 
         // theme + shell must register alpine:init before Alpine CSP auto-starts
         // (cdn build calls queueMicrotask(Alpine.start) at end of its script).
-        $this->hook->on('template:layout:js', array('template' => 'plugins/ModernKanboard/Assets/js/theme.js'));
-        $this->hook->on('template:layout:js', array('template' => 'plugins/ModernKanboard/Assets/js/shell.js'));
-        $this->hook->on('template:layout:js', array('template' => 'plugins/ModernKanboard/Assets/vendor/alpine-csp.min.js'));
+        $this->hook->on('template:layout:js', array('template' => 'plugins/RefreshedKanboard/Assets/js/theme.js'));
+        $this->hook->on('template:layout:js', array('template' => 'plugins/RefreshedKanboard/Assets/js/shell.js'));
+        $this->hook->on('template:layout:js', array('template' => 'plugins/RefreshedKanboard/Assets/vendor/alpine-csp.min.js'));
 
-        $this->template->hook->attach('template:layout:head', 'modernKanboard:layout/boot');
-        $this->template->hook->attach('template:layout:top', 'modernKanboard:layout/shell');
+        $this->template->hook->attach('template:layout:head', 'refreshedKanboard:layout/boot');
+        $this->template->hook->attach('template:layout:top', 'refreshedKanboard:layout/shell');
     }
 
     public function getPluginName()
     {
-        return 'ModernKanboard';
+        return 'RefreshedKanboard';
     }
 
     public function getPluginDescription()
     {
-        return t('Modern Jira-style theme for Kanboard with a collapsible sidebar, left-edge card colors, and light/dark modes.');
+        return t('Jira-style theme for Kanboard with a collapsible sidebar, left-edge card colors, and light/dark modes.');
     }
 
     public function getPluginAuthor()
@@ -39,12 +39,12 @@ class Plugin extends Base
 
     public function getPluginVersion()
     {
-        return '1.0.0';
+        return '1.0.2';
     }
 
     public function getPluginHomepage()
     {
-        return 'https://github.com/alejivo/modern-kanboard';
+        return 'https://github.com/alejivo/refreshed-kanboard';
     }
 
     public function getCompatibleVersion()

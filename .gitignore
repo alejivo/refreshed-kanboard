@@ -3,7 +3,7 @@ node_modules/
 /vendor/
 
 # Local packaging
-ModernKanboard-*.zip
+RefreshedKanboard-*.zip
 *.zip
 
 # OS / editor

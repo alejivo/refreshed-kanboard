@@ -8,8 +8,8 @@
     ];
 
     var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    var theme = (window.ModernKanboardTheme || {}).resolveTheme
-        ? ModernKanboardTheme.resolveTheme(localStorage.getItem(THEME_KEY), prefersDark)
+    var theme = (window.RefreshedKanboardTheme || {}).resolveTheme
+        ? RefreshedKanboardTheme.resolveTheme(localStorage.getItem(THEME_KEY), prefersDark)
         : (localStorage.getItem(THEME_KEY) === 'dark' || localStorage.getItem(THEME_KEY) === 'light'
             ? localStorage.getItem(THEME_KEY)
             : (prefersDark ? 'dark' : 'light'));
@@ -22,7 +22,7 @@
         /* storage unavailable */
     }
 
-    var helpers = window.ModernKanboardTheme || {};
+    var helpers = window.RefreshedKanboardTheme || {};
 
     function resolveTheme(stored) {
         if (helpers.resolveTheme) {

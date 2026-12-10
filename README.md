@@ -1,6 +1,6 @@
-# Modern Kanboard
+# RefreshedKanboard
 
-Modern Jira-style theme for [Kanboard](https://github.com/kanboard/kanboard): collapsible sidebar, colored task card edges, and light/dark appearance.
+Jira-style theme for [Kanboard](https://github.com/kanboard/kanboard): collapsible sidebar, colored task card edges, and light/dark appearance.
 
 ## Screenshots
 <img width="1838" height="963" alt="Screenshot From 2026-12-10 03-02-59" src="https://github.com/user-attachments/assets/d159fc0f-5dfe-42f4-8602-387d9f08e0ad" />
@@ -17,15 +17,15 @@ Modern Jira-style theme for [Kanboard](https://github.com/kanboard/kanboard): co
 
 ### Release zip
 
-1. Download `ModernKanboard-x.y.z.zip` from [Releases](https://github.com/alejivo/modern-kanboard/releases).
-2. Unzip into Kanboard’s `plugins/` directory so you have `plugins/ModernKanboard/Plugin.php`.
-3. In Kanboard: **Settings → Plugins → ModernKanboard → Install**.
+1. Download `RefreshedKanboard-x.y.z.zip` from [Releases](https://github.com/alejivo/refreshed-kanboard/releases).
+2. Unzip into Kanboard’s `plugins/` directory so you have `plugins/RefreshedKanboard/Plugin.php`.
+3. In Kanboard: **Settings → Plugins → RefreshedKanboard → Install**.
 
 ### Git clone
 
 ```bash
 cd /path/to/kanboard/plugins
-git clone https://github.com/alejivo/modern-kanboard.git ModernKanboard
+git clone https://github.com/alejivo/refreshed-kanboard.git RefreshedKanboard
 ```
 
 Then install the plugin from **Settings → Plugins**.
@@ -36,7 +36,7 @@ Then install the plugin from **Settings → Plugins**.
 make run    # http://127.0.0.1:8080
 make down
 make logs
-make package   # builds ModernKanboard-<version>.zip from git HEAD
+make package   # builds RefreshedKanboard-<version>.zip from git HEAD
 ```
 
 ## Theme and sidebar
@@ -55,7 +55,7 @@ Remove or disable other Kanboard theme plugins that replace the main layout or g
 - `node --test Test/*.test.js` — theme helper unit tests
 - CI runs lint, Node tests, Semgrep, and a Docker smoke test on pull requests
 
-Documentation site: [alejivo.github.io/modern-kanboard](https://alejivo.github.io/modern-kanboard/) (from `docs/` on `master`).
+Documentation site: [alejivo.github.io/refreshed-kanboard](https://alejivo.github.io/refreshed-kanboard/) (from `docs/` on `main`).
 
 ## License
 
